@@ -1,0 +1,110 @@
+# Foundry/Forge
+cache/
+out/
+lib/
+broadcast/
+!broadcast/*/31337/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Environment variables and secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Coverage reports
+coverage/
+coverage.json
+lcov.info
+*.lcov
+
+# Gas reports
+.gas-snapshot
+gas-report.txt
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+.temp/
+
+# Build artifacts
+dist/
+build/
+
+# Slither analysis
+.slither/
+
+# Mythril analysis
+.mythril/
+
+# Certora
+.certora_*/
+
+# Hardhat (if mixed with Foundry)
+artifacts/
+typechain/
+typechain-types/
+
+# Python (for scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Solidity compiler artifacts
+*.abi
+*.bin
+
+# Documentation
+docs/book/
+
+# Local development
+.local/
+
+# Bun
+bun.lockb
+.bun/
+
+# Foundry specific
+forge-cache/
+forge-artifacts/

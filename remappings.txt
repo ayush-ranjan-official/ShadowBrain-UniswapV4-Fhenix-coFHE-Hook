@@ -1,0 +1,8 @@
+@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/
+forge-std/src/=node_modules/forge-std/src/
+forge-std/=node_modules/forge-std/src/
+@fhenixprotocol/contracts/=node_modules/@fhenixprotocol/contracts/
+v4-periphery/=node_modules/@uniswap/v4-periphery/
+v4-core/=node_modules/@uniswap/v4-core/src/
+solmate/=node_modules/solmate/
+cofhe-contracts/=node_modules/cofhe-contracts/
