@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {Test} from "forge-std/src/Test.sol";
+import {Test} from "forge-std/Test.sol";
 import {Deployers} from "@uniswap/v4-core/test/utils/Deployers.sol";
 import {PoolSwapTest} from "v4-core/test/PoolSwapTest.sol";
 import {TickMath} from "v4-core/libraries/TickMath.sol";
@@ -14,6 +14,7 @@ import {Hooks} from "v4-core/libraries/Hooks.sol";
 import {ShadowBrainHook} from "../src/ShadowBrainHook.sol";
 import {ShadowBrainHub} from "../src/ShadowBrainHub.sol";
 import {IShadowBrainHub} from "../src/IShadowBrainHub.sol";
+import {FheEnabled} from "../util/FheHelper.sol";
 
 contract MockTarget {
     uint256 public counter;
@@ -29,7 +30,7 @@ contract MockTarget {
     receive() external payable {}
 }
 
-contract TestShadowBrainHub is Test, Deployers {
+contract TestShadowBrainHub is Test, Deployers, FheEnabled {
     using CurrencyLibrary for Currency;
 
     ShadowBrainHook hook;
@@ -41,6 +42,11 @@ contract TestShadowBrainHub is Test, Deployers {
     PoolSwapTest.TestSettings settings;
 
     function setUp() public {
+        // Required to mock FHE operations - do not forget to call this function
+        // *****************************************************
+        initializeFhe();
+        // *****************************************************
+
         // v4 setup
         deployFreshManagerAndRouters();
         (Currency currency0, Currency currency1) = deployMintAndApprove2Currencies();

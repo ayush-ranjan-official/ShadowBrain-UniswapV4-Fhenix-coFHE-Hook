@@ -2,8 +2,8 @@
 pragma solidity ^0.8.24;
 
 // Foundry libraries
-import {Test} from "forge-std/src/Test.sol";
-import {console} from "forge-std/src/console.sol";
+import {Test} from "forge-std/Test.sol";
+import {console} from "forge-std/console.sol";
 
 import {Deployers} from "@uniswap/v4-core/test/utils/Deployers.sol";
 import {PoolSwapTest} from "v4-core/test/PoolSwapTest.sol";
@@ -24,8 +24,9 @@ import {TickMath} from "v4-core/libraries/TickMath.sol";
 import {ShadowBrainHook} from "../src/ShadowBrainHook.sol";
 import {ShadowBrainVault} from "../src/ShadowBrainVault.sol";
 import {DutchAuction} from "../src/DutchAuction.sol";
+import {FheEnabled} from "../util/FheHelper.sol";
 
-contract ShadowBrainHookTest is Test, Deployers {
+contract ShadowBrainHookTest is Test, Deployers, FheEnabled {
     using StateLibrary for IPoolManager;
     using PoolIdLibrary for PoolKey;
 
@@ -44,6 +45,11 @@ contract ShadowBrainHookTest is Test, Deployers {
 
     function setUp() public {
         console.log("=== Starting ShadowBrainHook Test Setup ===");
+
+        // Required to mock FHE operations - do not forget to call this function
+        // *****************************************************
+        initializeFhe();
+        // *****************************************************
 
         // Deploy v4 core contracts
         deployFreshManagerAndRouters();

@@ -3,8 +3,8 @@ pragma solidity ^0.8.24;
 
 import {PoolId} from "v4-core/types/PoolId.sol";
 
-// Use fallback FHE implementation for testing - replace with real Fhenix FHE in production
-import {FHETestFallback as FHE, euint32, inEuint32} from "./FHETestFallback.sol";
+// Use real Fhenix FHE implementation for production
+import {FHE, euint32, inEuint32} from "@fhenixprotocol/contracts/FHE.sol";
 
 /// @title DutchAuction - Standalone Dutch Auction implementation with Fhenix CoFHE MEV protection
 /// @notice Manages auction lifecycle with encrypted decay rates using Fhenix CoFHE to prevent MEV extraction
@@ -133,9 +133,9 @@ contract DutchAuction {
     /// @param encryptedSeed Encrypted random seed for additional unpredictability  
     /// @param encryptedOffset Encrypted secret offset to prevent mathematical extraction
     function updateEncryptedComponents(
-        inEuint32 encryptedMultiplier,
-        inEuint32 encryptedSeed,
-        inEuint32 encryptedOffset
+        inEuint32 memory encryptedMultiplier,
+        inEuint32 memory encryptedSeed,
+        inEuint32 memory encryptedOffset
     ) external onlyOwner {
         // Update encrypted components with new Fhenix FHE encrypted values
         encryptedComponents.encryptedDecayMultiplier = FHE.asEuint32(encryptedMultiplier);
@@ -360,7 +360,7 @@ contract DutchAuction {
     }
 
     /// @notice Calculate encrypted discount for MEV protection using Fhenix CoFHE (internal use)
-    function _calculateEncryptedDiscount(PoolId poolId) internal returns (euint32 encryptedDiscount) {
+    function _calculateEncryptedDiscount(PoolId poolId) internal view returns (euint32 encryptedDiscount) {
         AuctionState memory auction = auctions[poolId];
 
         if (!auction.active) {

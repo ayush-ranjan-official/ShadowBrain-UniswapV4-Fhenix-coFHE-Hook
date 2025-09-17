@@ -4,7 +4,7 @@ pragma solidity ^0.8.0;
 // Import from FHE contracts if available
 // import {FHE, euint32, euint64} from "cofhe-contracts/contracts/FHE.sol";
 
-import { Test } from "forge-std/src/Test.sol";
+import { Test } from "forge-std/Test.sol";
 import { MockFheOps } from "@fhenixprotocol/contracts/utils/debug/MockFheOps.sol";
 
 // Simplified FHE types for testing

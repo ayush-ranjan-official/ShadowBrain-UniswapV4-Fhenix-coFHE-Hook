@@ -1,15 +1,21 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {Test, console2} from "forge-std/src/Test.sol";
+import {Test, console2} from "forge-std/Test.sol";
 import {DutchAuction} from "../src/DutchAuction.sol";
 import {PoolId} from "v4-core/types/PoolId.sol";
+import {FheEnabled} from "../util/FheHelper.sol";
 
-contract FHEDutchAuctionTest is Test {
+contract FHEDutchAuctionTest is Test, FheEnabled {
     DutchAuction public dutchAuction;
     PoolId public poolId;
 
     function setUp() public {
+        // Required to mock FHE operations - do not forget to call this function
+        // *****************************************************
+        initializeFhe();
+        // *****************************************************
+
         // Deploy DutchAuction contract with simulated FHE
         dutchAuction = new DutchAuction();
         
