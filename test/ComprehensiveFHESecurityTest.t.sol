@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {Test, console2} from "forge-std/src/Test.sol";
+import {Test, console2} from "forge-std/Test.sol";
 import {Deployers} from "@uniswap/v4-core/test/utils/Deployers.sol";
 import {PoolSwapTest} from "v4-core/test/PoolSwapTest.sol";
 import {MockERC20} from "solmate/src/test/utils/mocks/MockERC20.sol";
@@ -20,13 +20,14 @@ import {ShadowBrainVault} from "../src/ShadowBrainVault.sol";
 import {DutchAuction} from "../src/DutchAuction.sol";
 import {ShadowBrainHub} from "../src/ShadowBrainHub.sol";
 import {IShadowBrainHub} from "../src/IShadowBrainHub.sol";
+import {FheEnabled} from "../util/FheHelper.sol";
 
 /**
  * @title ComprehensiveFHESecurityTest
  * @notice Comprehensive testing of FHE encryption security and MEV protection mechanisms
  * @dev Tests the sophisticated FHE implementation that prevents MEV extraction through mathematical analysis
  */
-contract ComprehensiveFHESecurityTest is Test, Deployers {
+contract ComprehensiveFHESecurityTest is Test, Deployers, FheEnabled {
     using StateLibrary for IPoolManager;
     using PoolIdLibrary for PoolKey;
 
@@ -43,7 +44,12 @@ contract ComprehensiveFHESecurityTest is Test, Deployers {
 
     function setUp() public {
         console2.log("=== Setting Up Comprehensive FHE Security Tests ===");
-        
+
+        // Required to mock FHE operations - do not forget to call this function
+        // *****************************************************
+        initializeFhe();
+        // *****************************************************
+
         // Deploy v4 infrastructure
         deployFreshManagerAndRouters();
         (token0, token1) = deployMintAndApprove2Currencies();
