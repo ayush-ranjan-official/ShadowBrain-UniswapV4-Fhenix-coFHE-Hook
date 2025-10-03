@@ -2,7 +2,7 @@
 
 > **Advanced MEV-Protected Dutch Auction System for Uniswap V4**
 
-ShadowBrain UniHook is a sophisticated Uniswap V4 hook that implements MEV-protected Dutch auctions using Fhenix Confidential Computation (CoFHE) to prevent value extraction while enabling fair, profitable trading opportunities.
+ShadowBrain UniHook is a sophisticated Uniswap V4 hook that implements MEV-protected Dutch auctions using Fhenix Confidential Computation (CoFHE) to prevent value extraction while enabling fair, profitable trading opportunities for on-chain function calling.
 
 ## 🎯 Overview
 
